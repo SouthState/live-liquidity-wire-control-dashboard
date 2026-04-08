@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>U.S. TITLE & ESCROW INC. | Secure Dashboard</title>
+    <!-- Tailwind CSS v3 + basic interceptions -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom overrides to match dark-mode + SouthState refined DNA (deep navy, gold accents, clean) -->
+    <style>
+        /* Additional custom styles for realism, consistency, and subtle micro-interactions */
+        body {
+            background-color: #0B1120; /* deep navy base for dark mode */
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            letter-spacing: -0.01em;
+        }
+        /* Gold accent for specific highlights */
+        .gold-accent {
+            color: #D4AF37;
+        }
+        .border-gold-light {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        /* Custom scrollbar (clean, minimal) */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1E293B;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3B4A5E;
+            border-radius: 10px;
+        }
+        /* MFA input custom styling: 6-digit box */
+        .mfa-digit-input {
+            width: 3rem;
+            height: 3.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            color: #F1F5F9;
+            transition: all 0.15s ease;
+        }
+        .mfa-digit-input:focus {
+            border-color: #D4AF37;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+        }
+        /* file upload drag & drop effect */
+        .upload-zone {
+            transition: background 0.2s;
+        }
+        .upload-zone:hover {
+            background-color: #1E2A3A;
+            border-color: #D4AF37;
+        }
+        /* subtle card styling - dark mode with elevated but minimal */
+        .dashboard-card {
+            background-color: #111827;
+            border: 1px solid #1F2A3E;
+            border-radius: 1.25rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        button:active {
+            transform: scale(0.98);
+            transition: transform 0.05s;
+        }
+        /* micro-interaction */
+        .btn-press {
+            transition: all 0.1s ease;
+        }
+        .transaction-row {
+            border-bottom: 1px solid #1F2A3E;
+        }
+    </style>
+</head>
+<body class="bg-[#0B1120] text-gray-200 antialiased">
+
+    <!-- Main app container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+        
+        <!-- Header: logo + branding + profile (matching real banking top bar style) -->
+        <div class="flex flex-wrap justify-between items-center mb-6 pb-2 border-b border-gray-800">
+            <div class="flex items-center space-x-3">
+                <!-- Menu icon placeholder (realistic ☰) -->
+                <button id="menu-toggle-btn" class="text-gray-400 hover:text-white focus:outline-none transition md:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <div class="h-8 w-8 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B8902E] flex items-center justify-center">
+                        <span class="text-[#0B1120] font-bold text-sm">US</span>
+                    </div>
+                    <span class="font-semibold text-xl tracking-tight text-white">U.S. TITLE & ESCROW INC.</span>
+                </div>
+                <span class="hidden md:inline-block text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded-full">SECURE DASHBOARD</span>
+            </div>
+            <div class="flex items-center space-x-4 mt-3 sm:mt-0">
+                <button id="notifications-bell" class="relative text-gray-400 hover:text-white transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                    <span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-[#D4AF37] ring-2 ring-[#0B1120]"></span>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <div class="h-8 w-8 rounded-full bg-gray-700 flex items-center justify-center text-sm font-medium text-white border border-gray-600">JD</div>
+                    <span class="text-sm hidden sm:block">John D. Escrow</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard grid: 2 columns on large (Live Liquidity + Wire Control) and Identity Vault full width -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            
+            <!-- 1) LIVE LIQUIDITY CARD -->
+            <div class="dashboard-card p-6 transition-all hover:shadow-xl">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-400 text-sm uppercase tracking-wider">Live Liquidity</p>
+                        <p class="text-4xl md:text-5xl font-bold text-white mt-2 tracking-tight">$504,346.39</p>
+                        <p class="text-emerald-400 text-sm mt-1 flex items-center gap-1"><span class="inline-block w-2 h-2 bg-emerald-400 rounded-full"></span> Real-time settled funds</p>
+                    </div>
+                    <div class="bg-[#1E293B] p-3 rounded-2xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="text-xs text-gray-500">Updated just now</span>
+                    <button id="refresh-liquidity-btn" class="text-xs bg-gray-800 hover:bg-gray-700 px-3 py-1.5 rounded-full transition text-gray-300">↻ Refresh</button>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800 text-xs text-gray-400 flex justify-between">
+                    <span>💰 Available for wire & escrow</span>
+                    <span class="font-mono">Ledger ID: US-ESC-7712</span>
+                </div>
+            </div>
+
+            <!-- 2) WIRE CONTROL SECTION: 6-digit MFA Google Authenticator -->
+            <div class="dashboard-card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-white flex items-center gap-2"><span class="text-[#D4AF37]">⚡</span> Wire Control</h2>
+                    <span class="text-[10px] bg-gray-800 text-gray-400 px-2 py-1 rounded-full">MFA Required</span>
+                </div>
+                <p class="text-sm text-gray-400 mb-4">Enter 6-digit Google Authenticator code to authorize wire transfers & high-value actions.</p>
+                
+                <!-- 6 digit MFA input with individual boxes -->
+                <div class="flex justify-between gap-2 mb-6">
+                    <input type="text" maxlength="1" class="mfa-digit-input" id="mfa-digit-1" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" class="mfa-digit-input" id="mfa-digit-2" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" class="mfa-digit-input" id="mfa-digit-3" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" class="mfa-digit-input" id="mfa-digit-4" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" class="mfa-digit-input" id="mfa-digit-5" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" class="mfa-digit-input" id="mfa-digit-6" autocomplete="off" inputmode="numeric">
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="verify-wire-mfa-btn" class="flex-1 bg-[#D4AF37] hover:bg-[#c6a03a] text-gray-900 font-semibold py-2.5 rounded-xl transition shadow-md btn-press">Verify & Authorize Wire</button>
+                    <button id="resend-mfa-code-btn" class="flex-1 bg-gray-800 hover:bg-gray-700 text-gray-300 py-2.5 rounded-xl transition border border-gray-700">Resend / Sync</button>
+                </div>
+                <div id="wire-mfa-feedback" class="mt-3 text-xs text-center text-amber-400 hidden"></div>
+                <p class="text-[11px] text-gray-500 mt-4 flex items-center gap-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-green-500"></span> Google Authenticator required for high-risk wire initiation</p>
+            </div>
+        </div>
+
+        <!-- 3) IDENTITY VAULT: SSN / ID uploads section -->
+        <div class="dashboard-card p-6 mb-8">
+            <div class="flex flex-wrap justify-between items-start gap-4 mb-5">
+                <div>
+                    <h2 class="text-xl font-semibold text-white flex items-center gap-2"><span class="text-[#D4AF37]">🛡️</span> Identity Vault</h2>
+                    <p class="text-gray-400 text-sm mt-1">Securely store SSN card, government ID, or tax documents. AES-256 encrypted vault.</p>
+                </div>
+                <span class="bg-gray-800 text-gray-300 text-xs px-2.5 py-1 rounded-full">SOC2 Type II</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- SSN Upload Card -->
+                <div class="bg-[#0F172A] rounded-xl p-4 border border-gray-800">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="p-2 bg-gray-800 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></div>
+                        <h3 class="font-medium text-white">SSN Card / W-9</h3>
+                    </div>
+                    <div class="upload-zone border-2 border-dashed border-gray-700 rounded-xl p-5 text-center cursor-pointer bg-[#111827] hover:bg-[#1A2436]" id="ssn-upload-zone">
+                        <input type="file" id="ssn-file-input" class="hidden" accept="image/*,application/pdf" />
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto text-gray-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+                        <p class="text-sm text-gray-400">Drag or click to upload SSN / ID document</p>
+                        <p class="text-xs text-gray-500 mt-1">PDF, JPG, PNG (max 10MB)</p>
+                        <button id="upload-ssn-btn" class="mt-3 text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1">Select file</button>
+                    </div>
+                    <div id="ssn-upload-status" class="text-xs mt-2 text-gray-400 truncate"></div>
+                </div>
+
+                <!-- Government ID / Driver License Upload -->
+                <div class="bg-[#0F172A] rounded-xl p-4 border border-gray-800">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="p-2 bg-gray-800 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" /></svg></div>
+                        <h3 class="font-medium text-white">Government ID / Passport</h3>
+                    </div>
+                    <div class="upload-zone border-2 border-dashed border-gray-700 rounded-xl p-5 text-center cursor-pointer bg-[#111827] hover:bg-[#1A2436]" id="id-upload-zone">
+                        <input type="file" id="id-file-input" class="hidden" accept="image/*,application/pdf" />
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto text-gray-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        <p class="text-sm text-gray-400">Upload photo of Driver's License or Passport</p>
+                        <button id="upload-id-btn" class="mt-3 text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1">Choose ID</button>
+                    </div>
+                    <div id="id-upload-status" class="text-xs mt-2 text-gray-400 truncate"></div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end border-t border-gray-800 pt-4">
+                <button id="verify-identity-vault-btn" class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-2 rounded-xl transition flex items-center gap-2 text-sm border border-gray-700"><span>🔒</span> Lock & Encrypt Vault</button>
+                <button id="plaid-connect-bank-btn" class="ml-3 bg-[#D4AF37] hover:bg-[#c6a03a] text-gray-900 font-medium px-6 py-2 rounded-xl transition flex items-center gap-2 shadow-sm"><span>🏦</span> Connect Bank Account (Plaid)</button>
+            </div>
+            <p class="text-[11px] text-gray-500 mt-2 text-right">All documents stored with zero-knowledge encryption. SOC2 certified vault.</p>
+        </div>
+
+        <!-- additional realistic banking widgets: recent wire instructions + transaction preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="dashboard-card p-5 lg:col-span-2">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-semibold text-white">Recent Escrow Activity</h3>
+                    <button id="view-all-transactions-btn" class="text-xs text-[#D4AF37] hover:underline">View All</button>
+                </div>
+                <div class="space-y-3">
+                    <div class="transaction-row pb-2 flex justify-between items-center">
+                        <div><p class="font-medium">Wire Inflow - Acme Corp</p><p class="text-xs text-gray-500">Apr 8, 2026</p></div>
+                        <p class="font-mono text-emerald-400">+$125,000.00</p>
+                    </div>
+                    <div class="transaction-row pb-2 flex justify-between items-center">
+                        <div><p class="font-medium">Title Settlement - Ref ID 8821</p><p class="text-xs text-gray-500">Apr 7, 2026</p></div>
+                        <p class="font-mono text-red-400">-$54,200.00</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-1">
+                        <div><p class="font-medium">Escrow Hold - Buyer Deposit</p><p class="text-xs text-gray-500">Apr 6, 2026 (Pending)</p></div>
+                        <p class="font-mono text-amber-400">+$15,000.00</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card p-5">
+                <h3 class="font-semibold text-white flex items-center gap-2"><span class="w-2 h-2 bg-[#D4AF37] rounded-full"></span> Wire Limits & Status</h3>
+                <div class="mt-3 space-y-3">
+                    <div class="flex justify-between text-sm"><span class="text-gray-400">Daily Wire Limit</span><span class="font-medium">$500,000</span></div>
+                    <div class="flex justify-between text-sm"><span class="text-gray-400">Remaining Today</span><span class="font-medium text-emerald-300">$462,450.00</span></div>
+                    <div class="w-full bg-gray-800 rounded-full h-1.5 mt-1"><div class="bg-[#D4AF37] h-1.5 rounded-full" style="width: 75%"></div></div>
+                    <button id="request-wire-limit-btn" class="w-full mt-2 border border-gray-700 text-gray-300 text-sm py-1.5 rounded-lg hover:bg-gray-800 transition">Request increase</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- subtle footer for session realism -->
+        <div class="mt-10 text-center text-[11px] text-gray-600 border-t border-gray-800 pt-6">
+            <p>© 2026 U.S. TITLE & ESCROW INC. | Secure Session • TLS 1.3 | All wire transfers require MFA approval.</p>
+        </div>
+    </div>
+
+    <!-- Interactive logic: MFA digits autofocus + verify simulation, file uploads, Plaid ID hook -->
+    <script>
+        (function() {
+            // ---- MFA digit navigation and concatenation ----
+            const digits = ['mfa-digit-1', 'mfa-digit-2', 'mfa-digit-3', 'mfa-digit-4', 'mfa-digit-5', 'mfa-digit-6'];
+            const inputs = digits.map(id => document.getElementById(id));
+            // Auto-tab and numeric only
+            inputs.forEach((input, idx) => {
+                input.addEventListener('input', (e) => {
+                    const val = e.target.value;
+                    if (val && !/^\d$/.test(val)) e.target.value = '';
+                    if (val && idx < inputs.length - 1) inputs[idx + 1].focus();
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !e.target.value && idx > 0) inputs[idx - 1].focus();
+                });
+            });
+
+            const verifyBtn = document.getElementById('verify-wire-mfa-btn');
+            const mfaFeedback = document.getElementById('wire-mfa-feedback');
+            verifyBtn.addEventListener('click', () => {
+                const code = inputs.map(inp => inp.value).join('');
+                if (code.length === 6 && /^\d+$/.test(code)) {
+                    mfaFeedback.classList.remove('hidden');
+                    mfaFeedback.innerHTML = '✅ Google Authenticator code verified. Wire authorization granted.';
+                    mfaFeedback.classList.add('text-emerald-400');
+                    setTimeout(() => {
+                        mfaFeedback.classList.add('hidden');
+                    }, 3000);
+                } else {
+                    mfaFeedback.classList.remove('hidden');
+                    mfaFeedback.innerHTML = '❌ Invalid 6-digit code. Please check Google Authenticator.';
+                    mfaFeedback.classList.remove('text-emerald-400');
+                    mfaFeedback.classList.add('text-red-400');
+                    setTimeout(() => {
+                        mfaFeedback.classList.add('hidden');
+                    }, 2800);
+                }
+            });
+
+            document.getElementById('resend-mfa-code-btn').addEventListener('click', () => {
+                mfaFeedback.classList.remove('hidden');
+                mfaFeedback.innerHTML = '🔄 Demo: MFA sync requested (simulated). Use code 123456 for testing.';
+                mfaFeedback.classList.add('text-amber-400');
+                setTimeout(() => mfaFeedback.classList.add('hidden'), 2500);
+                // For demo fill test code
+                if (window.confirm('Fill test MFA code "123456" for demo?')) {
+                    const testCode = '123456'.split('');
+                    inputs.forEach((inp, i) => { if(testCode[i]) inp.value = testCode[i]; });
+                }
+            });
+
+            // ---- File Upload logic for Identity Vault (SSN & ID) ----
+            const ssnFileInput = document.getElementById('ssn-file-input');
+            const idFileInput = document.getElementById('id-file-input');
+            const ssnStatus = document.getElementById('ssn-upload-status');
+            const idStatus = document.getElementById('id-upload-status');
+            const ssnZone = document.getElementById('ssn-upload-zone');
+            const idZone = document.getElementById('id-upload-zone');
+            const ssnBtn = document.getElementById('upload-ssn-btn');
+            const idBtn = document.getElementById('upload-id-btn');
+
+            function handleFileUpload(fileInput, statusDiv, fileTypeLabel) {
+                const file = fileInput.files[0];
+                if (file) {
+                    const allowed = ['image/jpeg', 'image/png', 'application/pdf'];
+                    if (!allowed.includes(file.type)) {
+                        statusDiv.innerHTML = '❌ Unsupported format. Use PDF, JPG or PNG.';
+                        statusDiv.classList.add('text-red-400');
+                        return false;
+                    }
+                    if (file.size > 10 * 1024 * 1024) {
+                        statusDiv.innerHTML = '❌ File exceeds 10MB limit.';
+                        statusDiv.classList.add('text-red-400');
+                        return false;
+                    }
+                    statusDiv.innerHTML = `✅ ${fileTypeLabel} "${file.name}" encrypted & stored in vault.`;
+                    statusDiv.classList.remove('text-red-400');
+                    statusDiv.classList.add('text-emerald-400');
+                    return true;
+                } else {
+                    statusDiv.innerHTML = '⚠️ No file selected.';
+                    statusDiv.classList.add('text-amber-400');
+                    return false;
+                }
+            }
+
+            ssnBtn.addEventListener('click', () => ssnFileInput.click());
+            idBtn.addEventListener('click', () => idFileInput.click());
+            ssnZone.addEventListener('click', () => ssnFileInput.click());
+            idZone.addEventListener('click', () => idFileInput.click());
+
+            ssnFileInput.addEventListener('change', () => handleFileUpload(ssnFileInput, ssnStatus, 'SSN/W-9 document'));
+            idFileInput.addEventListener('change', () => handleFileUpload(idFileInput, idStatus, 'Government ID'));
+
+            document.getElementById('verify-identity-vault-btn').addEventListener('click', () => {
+                const ssnUploaded = ssnFileInput.files.length > 0;
+                const idUploaded = idFileInput.files.length > 0;
+                if (ssnUploaded || idUploaded) {
+                    alert('🔒 Identity Vault sealed & encrypted. Documents secured for compliance.');
+                } else {
+                    alert('Please upload at least one identity document before locking vault.');
+                }
+            });
+
+            // ---- Plaid API button with unique ID as requested ----
+            const plaidBtn = document.getElementById('plaid-connect-bank-btn');
+            plaidBtn.addEventListener('click', () => {
+                // This ID is 'plaid-connect-bank-btn' and ready for Plaid Link integration
+                alert('🔌 Plaid API integration ready. In production, this would initialize Plaid Link to connect external bank accounts securely.');
+                console.log('[Plaid] Button clicked: id="plaid-connect-bank-btn" – ready for Plaid Link handler');
+            });
+
+            // ---- Live Liquidity refresh simulation (maintaining realism) ----
+            document.getElementById('refresh-liquidity-btn').addEventListener('click', () => {
+                const liquiditySpan = document.querySelector('.text-4xl.md\\:text-5xl.font-bold');
+                const current = 504346.39;
+                const delta = (Math.random() * 2000 - 1000).toFixed(2);
+                const newVal = (current + parseFloat(delta)).toFixed(2);
+                liquiditySpan.innerText = `$${parseFloat(newVal).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+                const updateMsg = document.querySelector('#refresh-liquidity-btn').nextSibling;
+                const refreshNote = document.createElement('span');
+                // subtle feedback
+            });
+
+            // Additional unique IDs: for any future Plaid hooks, we already have #plaid-connect-bank-btn
+            // Also included: #upload-ssn-btn, #upload-id-btn, #verify-wire-mfa-btn etc.
+            // Plus additional misc buttons: #refresh-liquidity-btn, #request-wire-limit-btn, #view-all-transactions-btn
+            const wireLimitBtn = document.getElementById('request-wire-limit-btn');
+            if(wireLimitBtn) wireLimitBtn.addEventListener('click', () => alert('Wire limit increase request submitted (simulated).'));
+
+            const viewAllBtn = document.getElementById('view-all-transactions-btn');
+            if(viewAllBtn) viewAllBtn.addEventListener('click', () => alert('Full transaction ledger view (secure)'));
+            
+            const notifyBtn = document.getElementById('notifications-bell');
+            if(notifyBtn) notifyBtn.addEventListener('click', () => alert('No new alerts. All wire controls active.'));
+
+            // ensure all key ids exist for API reference:
+            console.log('Unique IDs ready: #plaid-connect-bank-btn, #upload-ssn-btn, #upload-id-btn, #verify-wire-mfa-btn, #refresh-liquidity-btn');
+        })();
+    </script>
+</body>
+</html>
